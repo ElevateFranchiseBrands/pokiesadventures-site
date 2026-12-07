@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokie's Adventures — A Children's Picture Book Series by Mark Collins | PokiesAdventures.com</title>
+<meta name="description" content="Pokie's Adventures — a children's picture book series by Mark Collins (Shaded Oak Publishing). Pokie wanders too far, prays, and God sends Sam — a different animal in every book — to bring him home. Book 1: A Day at the Beach · Book 2: A Camping Trip · Book 3: Finding the Perfect Christmas Tree. Available December 15, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0B3548;
+    --teal-sea:#14607C;
+    --night:#0A1830;
+    --amber:#F2B33D;
+    --amber-soft:#FFD98A;
+    --gold:#C9A24B;
+    --parchment:#FAF1D7;
+    --parch-ink:#46331D;
+    --cream:#FFF6E3;
+    --display:'Playfair Display',Georgia,'Noto Serif',serif;
+    --body:'Lora',Georgia,'Noto Serif',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:#081426;
+    color:var(--cream);
+    font-family:var(--body);
+    line-height:1.65;
+    font-size:18px;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:3;}
+  img{display:block;max-width:100%;height:auto;}
+  ::selection{background:rgba(242,179,61,.45);}
+
+  /* ---------- painting frames ---------- */
+  .frame{
+    background:linear-gradient(145deg,#8A5A33,#5E3D21 55%,#77512C);
+    padding:13px;border-radius:8px;
+    box-shadow:0 30px 60px rgba(2,16,26,.55),0 10px 22px rgba(2,16,26,.4),inset 0 1px 0 rgba(255,220,160,.5);
+  }
+  .frame .mat{
+    background:linear-gradient(145deg,#EBCB7D,#C9A24B 70%,#B8913F);
+    padding:5px;border-radius:3px;
+    box-shadow:inset 0 1px 3px rgba(90,60,10,.55);
+  }
+  .frame img{border-radius:2px;width:100%;}
+
+  /* ---------- parchment panels ---------- */
+  .parchment{
+    background:radial-gradient(130% 130% at 18% 0%,#FDF8E7 0%,#F8EDCF 55%,#F0DDAF 100%);
+    color:var(--parch-ink);
+    border-radius:16px;
+    padding:38px 42px;
+    box-shadow:0 26px 55px rgba(3,18,28,.48),0 0 90px rgba(255,196,92,.20),inset 0 0 0 1px rgba(133,94,51,.35);
+  }
+  .parchment p{margin-bottom:16px;font-size:1.06rem;}
+  .parchment p:last-of-type{margin-bottom:0;}
+  blockquote.verse{
+    font-family:var(--display);font-style:italic;font-weight:600;
+    font-size:1.28rem;line-height:1.55;color:#7A4A12;
+    margin:20px 0 4px;
+  }
+  .verse-ref{
+    font-family:var(--display);font-weight:700;font-style:normal;
+    color:#0E4A5E;font-size:1rem;letter-spacing:.04em;margin-bottom:18px;
+  }
+  .book-meta{font-size:.95rem;color:#7A6248;font-weight:500;line-height:1.6;margin-bottom:22px;}
+
+  /* ---------- badges ---------- */
+  .badge{
+    display:inline-block;
+    font-family:var(--display);font-weight:700;
+    font-size:1.02rem;letter-spacing:.03em;
+    color:#4A2E05;
+    background:linear-gradient(180deg,#FFD98A,#F2B33D);
+    padding:11px 28px;border-radius:999px;
+    box-shadow:0 6px 22px rgba(242,179,61,.5),inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .badge.small{font-size:.95rem;padding:9px 24px;}
+
+  /* ---------- scene headings ---------- */
+  .scene-head{text-align:center;margin-bottom:40px;position:relative;}
+  .scene-head .kicker{
+    font-family:var(--body);font-weight:600;
+    letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;
+    color:var(--amber-soft);margin-bottom:10px;
+    text-shadow:0 2px 12px rgba(0,0,0,.6);
+  }
+  .scene-head h2{
+    font-family:var(--display);font-weight:800;
+    font-size:2.7rem;line-height:1.12;color:#FFF9EA;
+    text-shadow:0 3px 26px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5);
+  }
+  .scene-head.on-light h2{color:#0E3D50;text-shadow:0 2px 14px rgba(255,255,255,.65);}
+  .scene-head.on-light .kicker{color:#9A6B12;text-shadow:none;}
+
+  /* ---------- book scene panels ---------- */
+  .book-scene{
+    display:grid;grid-template-columns:minmax(0,400px) 1fr;
+    gap:52px;align-items:center;
+  }
+  .book-scene.flip{grid-template-columns:1fr minmax(0,400px);}
+  .book-scene .book-tag{
+    font-family:var(--body);font-weight:600;
+    letter-spacing:.3em;text-transform:uppercase;font-size:.76rem;
+    color:#9A6B12;margin-bottom:8px;
+  }
+  .book-scene h3{
+    font-family:var(--display);font-weight:800;
+    font-size:2.05rem;line-height:1.15;color:#3D2A10;margin-bottom:14px;
+  }
+  .book-scene .blurb{font-size:1.07rem;}
+
+  /* ---------- Sam peeks ---------- */
+  .sam-peek{text-align:center;position:relative;z-index:3;}
+  .sam-peek img{
+    width:148px;height:148px;object-fit:cover;border-radius:50%;
+    margin:0 auto;
+    border:4px solid rgba(255,243,205,.9);
+    box-shadow:0 14px 34px rgba(2,16,26,.5),0 0 44px rgba(255,205,105,.45);
+  }
+  .sam-peek .sam-name{
+    font-family:var(--display);font-weight:700;font-style:italic;
+    font-size:1.2rem;color:#FFF3D2;margin-top:12px;
+    text-shadow:0 2px 12px rgba(0,0,0,.65);
+  }
+  .sam-peek .sam-line{
+    font-size:.98rem;color:#F5E7C6;max-width:34ch;margin:4px auto 0;
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
+  }
+
+  /* ---------- pine silhouettes ---------- */
+  .pines{position:absolute;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none;z-index:1;}
+  .pines svg{display:block;flex:none;}
+
+  /* ---------- stars ---------- */
+  .stars{position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(2px 2px at 40px 60px, rgba(255,255,255,.95), rgba(255,255,255,0)),
+      radial-gradient(1.6px 1.6px at 150px 170px, rgba(255,233,184,.9), rgba(255,233,184,0)),
+      radial-gradient(2.2px 2.2px at 260px 40px, rgba(255,255,255,.85), rgba(255,255,255,0)),
+      radial-gradient(1.4px 1.4px at 380px 210px, rgba(255,255,255,.8), rgba(255,255,255,0)),
+      radial-gradient(1.8px 1.8px at 500px 110px, rgba(255,244,205,.9), rgba(255,244,205,0)),
+      radial-gradient(1.3px 1.3px at 610px 260px, rgba(255,255,255,.75), rgba(255,255,255,0)),
+      radial-gradient(2px 2px at 90px 300px, rgba(255,255,255,.8), rgba(255,255,255,0)),
+      radial-gradient(1.5px 1.5px at 700px 70px, rgba(255,255,255,.9), rgba(255,255,255,0));
+    background-size:760px 360px;background-repeat:repeat;
+  }
+
+  /* ---------- trail transitions ---------- */
+  .trail{position:relative;height:118px;overflow:hidden;}
+  .trail svg.path{position:absolute;inset:0;width:100%;height:100%;}
+  .trail .paw{position:absolute;color:rgba(255,246,227,.55);}
+
+  /* ================= HERO — golden-hour beach ================= */
+  header.hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#6FA5C4 0%,#A8C8D2 22%,#EBD9A8 44%,#F8CE7E 58%,#F2A55C 74%,#E88B54 100%);
+    padding:64px 0 150px;
+  }
+  .sun-disc{
+    position:absolute;right:9%;top:300px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,#FFF3C4 0%,#FFD873 45%,rgba(255,183,77,.55) 72%,rgba(255,183,77,0) 100%);
+    box-shadow:0 0 120px 60px rgba(255,190,90,.45);
+    z-index:1;
+  }
+  .hero-waves{position:absolute;left:0;right:0;bottom:-2px;z-index:2;line-height:0;}
+  .hero-grid{
+    display:grid;grid-template-columns:1fr minmax(0,430px);
+    gap:60px;align-items:center;position:relative;z-index:3;
+  }
+  .hero-eyebrow{
+    letter-spacing:.34em;text-transform:uppercase;font-size:.8rem;font-weight:600;
+    color:#FFF7E0;margin-bottom:20px;text-shadow:0 2px 10px rgba(120,60,10,.45);
+  }
+  h1{
+    font-family:var(--display);font-weight:800;
+    font-size:4.3rem;line-height:1.03;color:#FFFBEF;
+    text-shadow:0 4px 34px rgba(146,74,10,.45),0 2px 4px rgba(146,74,10,.35);
+    margin-bottom:10px;
+  }
+  .byline{
+    font-family:var(--display);font-style:italic;font-weight:600;
+    font-size:1.55rem;color:#FFF3D2;margin-bottom:20px;
+    text-shadow:0 2px 12px rgba(146,74,10,.4);
+  }
+  .tagline{
+    font-size:1.24rem;font-weight:500;color:#FFF9EA;max-width:38ch;
+    margin-bottom:32px;text-shadow:0 2px 12px rgba(146,74,10,.45);
+  }
+  .hero-note{margin-top:16px;font-size:.98rem;color:#FFF1CF;text-shadow:0 1px 8px rgba(120,60,10,.5);}
+
+  /* ================= SHORE — sea into sand ================= */
+  section.shore{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#0F4E68 0%,#14607C 9%,#3E8CA3 20%,#9CC3B4 27%,#E9D096 33%,#E7C88F 58%,#DEC084 100%);
+    padding:96px 0 84px;
+  }
+  .series-grid{
+    display:grid;grid-template-columns:1fr minmax(0,400px);
+    gap:48px;align-items:center;margin-bottom:26px;
+  }
+  .refrain{font-family:var(--display);font-style:italic;font-weight:700;color:#0E4A5E;}
+  .sign-chip{
+    display:inline-block;margin-top:20px;
+    background:linear-gradient(180deg,#8A5A33,#6E4525);
+    color:#FFEFC4;font-family:var(--display);font-weight:700;font-size:.98rem;
+    padding:8px 22px;border-radius:6px;
+    box-shadow:0 8px 18px rgba(60,35,8,.35),inset 0 1px 0 rgba(255,225,170,.5);
+    transform:rotate(-1.4deg);
+  }
+  .shore-sam{margin:8px auto 58px;}
+  .shore-sam .sam-name{color:#0C4258;text-shadow:0 1px 10px rgba(255,248,224,.85);}
+  .shore-sam .sam-line{color:#33566B;text-shadow:0 1px 8px rgba(255,248,224,.8);font-weight:600;}
+  .books-head{margin-top:6px;}
+
+  /* ================= FOREST — campsite twilight ================= */
+  .trail-to-forest{background:linear-gradient(180deg,#DEC084 0%,#8A7A56 45%,#1B3A4B 100%);}
+  section.forest{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(55% 34% at 50% 112%, rgba(255,150,50,.38), rgba(255,150,50,0) 70%),
+      linear-gradient(180deg,#1B3A4B 0%,#14313F 34%,#0E2A33 72%,#0A212B 100%);
+    padding:120px 0 110px;
+  }
+  .firefly{position:absolute;border-radius:50%;background:#FFE9A3;
+    box-shadow:0 0 12px 4px rgba(255,220,130,.55);z-index:1;
+    animation:twinkle 3.6s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.25;}50%{opacity:.95;}}
+  .branch{width:190px;margin:-16px auto 0;color:#04161D;}
+
+  /* ================= TREE FARM — starry night ================= */
+  .trail-to-farm{background:linear-gradient(180deg,#0A212B 0%,#0C1E38 55%,#0B1B38 100%);}
+  section.farm{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#0B1B38 0%,#0E2547 46%,#14335F 82%,#173A66 100%);
+    padding:120px 0 96px;
+  }
+  .moon{
+    position:absolute;top:44px;right:6%;width:86px;height:86px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%,#FFFDF4,#F1E7C8 60%,#DCCFA4);
+    box-shadow:0 0 70px 26px rgba(250,240,200,.28);z-index:1;
+  }
+  .tree-light{position:absolute;border-radius:50%;z-index:2;
+    background:#FFD98A;box-shadow:0 0 14px 5px rgba(255,205,105,.65);}
+  .spot-line{
+    text-align:center;margin-top:56px;position:relative;z-index:3;
+    font-family:var(--display);font-style:italic;font-weight:600;
+    font-size:1.3rem;color:#FFEFC2;text-shadow:0 2px 16px rgba(0,0,0,.6);
+  }
+
+  /* ================= STORY BEHIND — dawn ================= */
+  section.dawn{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#173A66 0%,#5E7E9C 26%,#CBBA93 50%,#F3E5C3 74%,#F8EFD6 100%);
+    padding:104px 0 76px;
+  }
+  .story-card{max-width:840px;margin:0 auto;text-align:left;}
+  .story-card blockquote.verse{text-align:center;font-size:1.34rem;margin-top:26px;}
+  .story-card .verse-ref{text-align:center;}
+  .honor{
+    text-align:center;font-family:var(--display);font-weight:700;
+    font-size:1.14rem;color:#7A4A12;margin-top:6px;
+  }
+
+  /* ================= AUTHOR — morning light ================= */
+  section.author{
+    position:relative;
+    background:linear-gradient(180deg,#F8EFD6 0%,#F4E7C6 100%);
+    padding:70px 0 96px;
+  }
+  .author-card{max-width:840px;margin:0 auto;}
+
+  /* ================= FOOTER — night ================= */
+  footer{
+    background:linear-gradient(180deg,#0B1B38,#081426);
+    padding:52px 0 56px;text-align:center;position:relative;overflow:hidden;
+  }
+  footer .foot-stars{color:var(--amber);letter-spacing:.6em;font-size:.85rem;margin-bottom:14px;}
+  footer .foot-title{
+    font-family:var(--display);font-weight:800;color:#FFF6E3;
+    letter-spacing:.12em;text-transform:uppercase;font-size:1.05rem;margin-bottom:8px;
+  }
+  footer .foot-line{font-size:.96rem;color:#C9D6E8;}
+
+  @media (prefers-reduced-motion:reduce){
+    .firefly{animation:none;}
+    *{transition:none !important;}
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width:860px){
+    body{font-size:17px;}
+    .wrap{padding:0 20px;}
+    header.hero{padding:44px 0 110px;}
+    .sun-disc{width:120px;height:120px;top:auto;bottom:190px;right:4%;}
+    .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center;}
+    .hero-grid .frame{max-width:350px;margin:0 auto;}
+    h1{font-size:2.9rem;}
+    .tagline{margin-left:auto;margin-right:auto;}
+    .series-grid{grid-template-columns:1fr;gap:30px;}
+    .series-grid .frame{max-width:350px;margin:0 auto;}
+    .book-scene,.book-scene.flip{grid-template-columns:1fr;gap:30px;}
+    .book-scene .frame{max-width:340px;margin:0 auto;}
+    .book-scene.flip .panel-wrap{order:2;}
+    .book-scene.flip .cover-wrap{order:1;}
+    .parchment{padding:28px 24px;}
+    .scene-head h2{font-size:2.05rem;}
+    .book-scene h3{font-size:1.7rem;}
+    section.shore{padding:64px 0 60px;}
+    section.forest,section.farm{padding:84px 0 72px;}
+    section.dawn{padding:72px 0 56px;}
+    section.author{padding:52px 0 70px;}
+    .trail{height:84px;}
+    .moon{width:58px;height:58px;top:26px;}
+    blockquote.verse{font-size:1.16rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- reusable pine silhouette -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pine" viewBox="0 0 100 210">
+      <path d="M50 2 L82 66 L68 66 L94 116 L79 116 L100 162 L58 162 L58 208 L42 208 L42 162 L0 162 L21 116 L6 116 L32 66 L18 66 Z"/>
+    </symbol>
+    <symbol id="paw" viewBox="0 0 60 56">
+      <ellipse cx="30" cy="40" rx="13" ry="10.5"/>
+      <circle cx="11" cy="24" r="5.6"/>
+      <circle cx="24" cy="15" r="6"/>
+      <circle cx="38" cy="15" r="6"/>
+      <circle cx="50" cy="25" r="5.4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= HERO — the beach at golden hour ================= -->
+<header class="hero">
+  <div class="sun-disc" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-eyebrow">A Children's Picture Book Series</div>
+      <h1>Pokie's Adventures</h1>
+      <div class="byline">By Mark Collins</div>
+      <p class="tagline">Stories of adventure — and God's provision, no matter the situation.</p>
+      <span class="badge">Available December 15, 2026</span>
+      <div class="hero-note">All three books arrive December 15 — meet them below.</div>
+    </div>
+    <div class="frame">
+      <div class="mat">
+        <img src="assets/cover-beach.jpg" alt="Cover of Pokie's Adventures: A Day at the Beach — Pokie standing on the beach with a sandcastle, beach toys, and an umbrella by the water" width="1000" height="1000">
+      </div>
+    </div>
+  </div>
+  <div class="hero-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style="width:100%;height:120px;display:block;">
+      <path fill="#3E8CA3" opacity=".55" d="M0,64 C220,110 460,18 720,52 C980,86 1210,104 1440,44 L1440,120 L0,120 Z"/>
+      <path fill="#14607C" opacity=".8" d="M0,84 C240,122 500,44 760,74 C1020,104 1240,112 1440,70 L1440,120 L0,120 Z"/>
+      <path fill="#0F4E68" d="M0,102 C260,132 540,74 800,98 C1060,120 1260,124 1440,96 L1440,120 L0,120 Z"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ================= THE SHORE — about the series, Sam, Book 1 ================= -->
+<section class="shore">
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="kicker">Where Every Story Begins</div>
+      <h2>About the Series</h2>
+    </div>
+    <div class="series-grid">
+      <div class="parchment">
+        <p>Every Pokie's Adventures story starts the same way: a family trip, and a Pokie whose curiosity pulls him a little too far — even after Mama's warning, <span class="refrain">&ldquo;Don't go too far. I want to see you wherever you are.&rdquo;</span></p>
+        <p>When Pokie is lost and scared, he does what his family taught him: he prays. And God sends help — Sam, who shows up as a different animal in every book. A dolphin at the beach. An owl in the dark woods. A twelve-point buck at the Christmas tree farm.</p>
+        <p>The grown-ups never see Sam. Only Pokie knows. It's his secret — and every child's reminder that God provides, no matter the situation.</p>
+        <span class="sign-chip">Ages 3–6!</span>
+      </div>
+      <div class="frame">
+        <div class="mat">
+          <img src="assets/page-sam.jpg" alt="Sam the dolphin surfaces between Pokie and his brother in the waves" width="1000" height="891">
+        </div>
+      </div>
+    </div>
+
+    <div class="sam-peek shore-sam">
+      <img src="assets/sam-dolphin.jpg" alt="Sam as a dolphin, smiling in the waves with his coral-pink cheek patch" width="600" height="600">
+      <div class="sam-name">Sam the Dolphin</div>
+      <p class="sam-line">Same Sam in every book — look for the coral-pink patch on his cheek!</p>
+    </div>
+
+    <div class="scene-head books-head">
+      <div class="kicker" style="color:#8A5A12;text-shadow:0 1px 8px rgba(255,246,220,.7);">Follow the Trail</div>
+      <h2 style="color:#0E3D50;text-shadow:0 2px 16px rgba(255,248,224,.8);">The Books</h2>
+    </div>
+
+    <!-- Book 1 -->
+    <div class="book-scene">
+      <div class="frame">
+        <div class="mat">
+          <img src="assets/cover-beach.jpg" alt="Cover of Pokie's Adventures: A Day at the Beach" width="1000" height="1000">
+        </div>
+      </div>
+      <div class="parchment">
+        <div class="book-tag">Book 1</div>
+        <h3>A Day at the Beach</h3>
+        <p class="blurb">Pokie and his family enjoy a day at the beach when Pokie's curiosity gets him and his brother into a dangerous situation. Read along to find out how Pokie got here and how his friend Sam came to help.</p>
+        <blockquote class="verse">&ldquo;And my God will supply all your needs according to His riches in glory in Christ Jesus.&rdquo;</blockquote>
+        <div class="verse-ref">Philippians 4:19</div>
+        <div class="book-meta">Paperback &middot; $13.99 &middot; Ages 3–6<br>ISBN 979-8-9823717-2-0</div>
+        <!-- TODO: When the KDP listing is live, replace this badge with an Amazon link for Book 1 (A Day at the Beach, ISBN 979-8-9823717-2-0). -->
+        <span class="badge small">Available December 15</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAIL — sand path into the pines ================= -->
+<div class="trail trail-to-forest" aria-hidden="true">
+  <svg class="path" viewBox="0 0 1440 118" preserveAspectRatio="none">
+    <path d="M-10,84 C260,20 520,104 780,58 C1020,16 1240,88 1450,40" fill="none" stroke="rgba(255,246,227,.75)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 16"/>
+  </svg>
+  <svg class="paw" style="left:16%;top:52px;width:34px;transform:rotate(-18deg);" viewBox="0 0 60 56" fill="currentColor"><use href="#paw"/></svg>
+  <svg class="paw" style="left:47%;top:26px;width:30px;transform:rotate(12deg);" viewBox="0 0 60 56" fill="currentColor"><use href="#paw"/></svg>
+  <svg class="paw" style="left:76%;top:56px;width:34px;transform:rotate(-10deg);" viewBox="0 0 60 56" fill="currentColor"><use href="#paw"/></svg>
+</div>
+
+<!-- ================= THE FOREST — Book 2 ================= -->
+<section class="forest">
+  <div class="stars" aria-hidden="true"></div>
+  <svg style="position:absolute;top:0;left:0;width:100%;height:104px;z-index:1;" viewBox="0 0 1440 104" preserveAspectRatio="none" aria-hidden="true"><path fill="#061A24" opacity=".92" d="M0 0 L1440 0 L1440 14 L1420 94 L1400 16 L1379 75 L1358 14 L1342 86 L1326 22 L1310 57 L1293 23 L1278 92 L1262 22 L1244 36 L1226 15 L1204 60 L1183 15 L1164 39 L1146 22 L1124 37 L1103 23 L1086 94 L1070 17 L1045 74 L1020 23 L1004 70 L989 23 L968 37 L947 17 L932 69 L916 16 L896 60 L877 16 L854 41 L830 23 L810 69 L791 24 L774 40 L756 23 L732 74 L708 17 L688 40 L667 22 L641 38 L615 23 L600 73 L584 17 L562 77 L539 22 L518 83 L496 19 L474 71 L452 21 L432 53 L411 17 L384 45 L356 17 L340 70 L324 18 L301 65 L278 19 L252 62 L225 18 L200 96 L176 15 L160 66 L143 20 L126 82 L108 19 L91 93 L74 21 L52 36 L31 24 L15 82 L-1 22 Z"/></svg>
+  <span class="firefly" style="left:12%;top:34%;width:7px;height:7px;" aria-hidden="true"></span>
+  <span class="firefly" style="left:84%;top:28%;width:6px;height:6px;animation-delay:1.2s;" aria-hidden="true"></span>
+  <span class="firefly" style="left:70%;top:66%;width:7px;height:7px;animation-delay:2s;" aria-hidden="true"></span>
+  <span class="firefly" style="left:22%;top:74%;width:5px;height:5px;animation-delay:.6s;" aria-hidden="true"></span>
+  <span class="firefly" style="left:55%;top:20%;width:5px;height:5px;animation-delay:2.8s;" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="kicker">Deeper Into the Woods</div>
+      <h2>A Camping Trip</h2>
+    </div>
+    <div class="sam-peek" style="margin-bottom:44px;">
+      <img src="assets/sam-owl.jpg" alt="Sam as an owl, perched on a branch at night with his coral-pink cheek patch" width="600" height="600">
+      <svg class="branch" viewBox="0 0 200 26" fill="currentColor" aria-hidden="true"><path d="M2 20 C50 8 120 4 198 12 L198 18 C120 12 55 16 2 26 Z"/></svg>
+      <div class="sam-name">Sam the Owl</div>
+    </div>
+    <!-- Book 2 -->
+    <div class="book-scene flip">
+      <div class="parchment panel-wrap">
+        <div class="book-tag">Book 2</div>
+        <h3>A Camping Trip</h3>
+        <p class="blurb">Pokie and his family go camping. While there Pokie and Brother get lost in the woods searching for firewood. Read along to see how God sends help.</p>
+        <blockquote class="verse">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo;</blockquote>
+        <div class="verse-ref">Psalm 119:105</div>
+        <div class="book-meta">Paperback &middot; $13.99 &middot; Ages 3–6<br>ISBN 979-8-9823717-3-7</div>
+        <!-- TODO: When the KDP listing is live, replace this badge with an Amazon link for Book 2 (A Camping Trip, ISBN 979-8-9823717-3-7). -->
+        <span class="badge small">Available December 15</span>
+      </div>
+      <div class="frame cover-wrap">
+        <div class="mat">
+          <img src="assets/cover-camping.jpg" alt="Cover of Pokie's Adventures: A Camping Trip — Pokie waving beside an orange tent and a campfire in the pines" width="1000" height="1000">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pines" style="bottom:-8px;color:#05161E;" aria-hidden="true">
+    <svg width="104" height="218" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="76" height="160" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="126" height="265" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="84" height="176" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="112" height="235" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="72" height="151" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="108" height="227" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+  </div>
+</section>
+
+<!-- ================= TRAIL — paw prints through the night ================= -->
+<div class="trail trail-to-farm" aria-hidden="true">
+  <svg class="path" viewBox="0 0 1440 118" preserveAspectRatio="none">
+    <path d="M-10,34 C280,96 540,16 800,62 C1040,104 1260,28 1450,78" fill="none" stroke="rgba(255,246,227,.6)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 16"/>
+  </svg>
+  <svg class="paw" style="left:22%;top:30px;width:32px;transform:rotate(14deg);" viewBox="0 0 60 56" fill="currentColor"><use href="#paw"/></svg>
+  <svg class="paw" style="left:52%;top:58px;width:28px;transform:rotate(-14deg);" viewBox="0 0 60 56" fill="currentColor"><use href="#paw"/></svg>
+  <svg class="paw" style="left:82%;top:24px;width:32px;transform:rotate(8deg);" viewBox="0 0 60 56" fill="currentColor"><use href="#paw"/></svg>
+</div>
+
+<!-- ================= THE TREE FARM — Book 3 ================= -->
+<section class="farm">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <svg style="position:absolute;top:0;left:0;width:100%;height:62px;z-index:1;" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path fill="#071630" opacity=".85" d="M0 0 L1440 0 L1440 10 L1422 48 L1405 16 L1380 40 L1355 17 L1327 35 L1299 17 L1272 54 L1244 12 L1221 55 L1198 13 L1170 22 L1143 10 L1122 49 L1102 11 L1085 36 L1068 13 L1042 24 L1016 16 L990 48 L963 19 L941 24 L919 15 L896 53 L872 11 L847 45 L822 10 L805 27 L788 11 L760 23 L733 17 L716 57 L698 15 L677 53 L656 12 L638 24 L621 17 L592 37 L564 11 L537 34 L510 13 L484 26 L459 11 L436 52 L412 18 L384 46 L356 13 L336 31 L316 18 L294 40 L273 15 L251 54 L229 16 L209 53 L189 16 L170 23 L151 11 L134 53 L116 10 L94 26 L71 18 L46 55 L22 13 L-2 42 Z"/></svg>
+  <span class="tree-light" style="left:9%;bottom:120px;width:9px;height:9px;" aria-hidden="true"></span>
+  <span class="tree-light" style="left:16%;bottom:64px;width:7px;height:7px;" aria-hidden="true"></span>
+  <span class="tree-light" style="right:12%;bottom:150px;width:8px;height:8px;" aria-hidden="true"></span>
+  <span class="tree-light" style="right:20%;bottom:70px;width:9px;height:9px;" aria-hidden="true"></span>
+  <span class="tree-light" style="left:46%;bottom:36px;width:7px;height:7px;" aria-hidden="true"></span>
+  <span class="tree-light" style="right:38%;bottom:44px;width:6px;height:6px;" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="kicker">A Starry Night at the Tree Farm</div>
+      <h2>Finding the Perfect Christmas Tree</h2>
+    </div>
+    <!-- Book 3 -->
+    <div class="book-scene">
+      <div class="frame">
+        <div class="mat">
+          <img src="assets/cover-christmas.jpg" alt="Cover of Pokie's Adventures: Finding the Perfect Christmas Tree" width="1000" height="1000">
+        </div>
+      </div>
+      <div class="parchment">
+        <div class="book-tag">Book 3</div>
+        <h3>Finding the Perfect Christmas Tree</h3>
+        <p class="blurb">Pokie and his family go to a Christmas tree farm to pick out the perfect tree. While there Pokie chases a bunny and gets lost in the woods. Read along to see how God sends help.</p>
+        <blockquote class="verse">&ldquo;The virgin will conceive and give birth to a son, and they will call him Immanuel&rdquo; (which means &ldquo;God with us&rdquo;).</blockquote>
+        <div class="verse-ref">Matthew 1:23 (NIV)</div>
+        <div class="book-meta">Paperback &middot; $13.99 &middot; Ages 3–6<br>ISBN 979-8-9823717-4-4</div>
+        <!-- TODO: When the KDP listing is live, replace this badge with an Amazon link for Book 3 (Finding the Perfect Christmas Tree, ISBN 979-8-9823717-4-4). -->
+        <span class="badge small">Available December 15</span>
+      </div>
+    </div>
+    <div class="sam-peek" style="margin-top:52px;">
+      <img src="assets/sam-buck.jpg" alt="Sam as a twelve-point buck in the snowy pines with his coral-pink cheek patch" width="600" height="600">
+      <div class="sam-name">Sam the Buck</div>
+    </div>
+    <p class="spot-line">Sam hides in every book — can you spot him?</p>
+  </div>
+  <div class="pines" style="bottom:-8px;color:#060F1F;" aria-hidden="true">
+    <svg width="118" height="248" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="82" height="172" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="136" height="286" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="90" height="189" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="122" height="256" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="78" height="164" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+    <svg width="112" height="235" viewBox="0 0 100 210" fill="currentColor"><use href="#pine"/></svg>
+  </div>
+</section>
+
+<!-- ================= THE STORY BEHIND THE STORIES — first light ================= -->
+<section class="dawn">
+  <div class="wrap">
+    <div class="scene-head">
+      <div class="kicker">Where the Stories Come From</div>
+      <h2>The Story Behind the Stories</h2>
+    </div>
+    <div class="parchment story-card">
+      <p>One of Mark's favorite childhood memories is bedtime stories with his dad. Growing up with three brothers, he has great memories of their dad coming into the boys' room at night to tell a Pokie story — all of them begging for a story, then cheering with excitement when he would start.</p>
+      <p>Mark told these same stories to his own kids as they were growing up, and now he wants your kids to have the same experience: a short story with adventure, and a reminder of God's provision for us, no matter the situation we find ourselves in.</p>
+      <blockquote class="verse">&ldquo;And my God will supply all your needs according to His riches in glory in Christ Jesus.&rdquo;</blockquote>
+      <div class="verse-ref">Philippians 4:19</div>
+      <p class="honor">In honor and memory of Dennis Collins</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT THE AUTHOR ================= -->
+<section class="author">
+  <div class="wrap">
+    <div class="scene-head on-light">
+      <div class="kicker">The Storyteller</div>
+      <h2>About the Author</h2>
+    </div>
+    <div class="parchment author-card">
+      <p>Mark Collins grew up on the Pokie stories his dad told him at bedtime — and told them to his own kids. Now he wants to share these stories with you. Pokie's Adventures is a series of family-trip stories where Pokie gets lost or something happens… and Sam always shows up to help.</p>
+      <p>So far, Sam has been a dolphin, an owl, and a twelve-point buck. Next time, Sam might be something else entirely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-stars" aria-hidden="true">&#9733; &#9733; &#9733;</div>
+    <div class="foot-title">Pokie's Adventures</div>
+    <div class="foot-line">&copy; 2026 Mark Collins &middot; Shaded Oak Publishing &middot; PokiesAdventures.com</div>
+  </div>
+</footer>
+
+</body>
+</html>
