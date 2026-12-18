@@ -193,6 +193,22 @@
     margin-bottom:32px;text-shadow:0 2px 12px rgba(146,74,10,.45);
   }
   .hero-note{margin-top:16px;font-size:.98rem;color:#FFF1CF;text-shadow:0 1px 8px rgba(120,60,10,.5);}
+  .hero-text{text-align:center;max-width:760px;margin:0 auto;}
+  .hero-text .tagline{margin-left:auto;margin-right:auto;}
+  /* ---------- hero cover marquee — the three books, scrolling left to right ---------- */
+  .marquee{overflow:hidden;margin-top:44px;position:relative;z-index:3;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+  .marquee-track{display:flex;gap:30px;width:max-content;padding:10px 15px;
+    animation:marquee-r 30s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  @keyframes marquee-r{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+  .marquee a{flex:0 0 auto;width:212px;text-decoration:none;}
+  .marquee img{width:100%;border:6px solid #FFF9EA;border-radius:4px;
+    box-shadow:0 14px 34px rgba(120,55,5,.4);}
+  .marquee .mq-title{display:block;text-align:center;margin-top:10px;
+    font-family:var(--display);font-weight:700;font-size:1.02rem;color:#FFFBEF;
+    text-shadow:0 2px 10px rgba(120,60,10,.5);}
 
   /* ================= SHORE — sea into sand ================= */
   section.shore{
@@ -342,19 +358,40 @@
 <!-- ================= HERO — the beach at golden hour ================= -->
 <header class="hero">
   <div class="sun-disc" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-text">
       <div class="hero-eyebrow">A Children's Picture Book Series</div>
       <h1>Pokie's Adventures</h1>
       <div class="byline">By Mark Collins</div>
       <p class="tagline">Stories of adventure — and God's provision, no matter the situation.</p>
-      <a class="badge" href="https://www.amazon.com/s?k=Pokie%27s+Adventures" target="_blank" rel="noopener">Buy on Amazon</a>
-      <div class="hero-note">All three adventures are available now on Amazon.</div>
     </div>
-    <div class="frame">
-      <div class="mat">
-        <img src="assets/cover-beach.jpg" alt="Cover of Pokie's Adventures: A Day at the Beach — Pokie standing on the beach with a sandcastle, beach toys, and an umbrella by the water" width="1000" height="1000">
-      </div>
+  </div>
+  <div class="marquee" aria-label="The three Pokie's Adventures books">
+    <div class="marquee-track">
+      <a href="https://a.co/d/05QKrnwr" target="_blank" rel="noopener">
+        <img src="assets/cover-beach.jpg" alt="Cover of Pokie's Adventures: A Day at the Beach" width="1000" height="1000">
+        <span class="mq-title">A Day at the Beach</span>
+      </a>
+      <a href="https://a.co/d/0a5MGwfa" target="_blank" rel="noopener">
+        <img src="assets/cover-camping.jpg" alt="Cover of Pokie's Adventures: A Camping Trip" width="1000" height="1000">
+        <span class="mq-title">A Camping Trip</span>
+      </a>
+      <a href="https://a.co/d/0awiUQE3" target="_blank" rel="noopener">
+        <img src="assets/cover-christmas.jpg" alt="Cover of Pokie's Adventures: Finding the Perfect Christmas Tree" width="1000" height="1000">
+        <span class="mq-title">Finding the Perfect Christmas Tree</span>
+      </a>
+      <a href="https://a.co/d/05QKrnwr" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <img src="assets/cover-beach.jpg" alt="" width="1000" height="1000">
+        <span class="mq-title">A Day at the Beach</span>
+      </a>
+      <a href="https://a.co/d/0a5MGwfa" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <img src="assets/cover-camping.jpg" alt="" width="1000" height="1000">
+        <span class="mq-title">A Camping Trip</span>
+      </a>
+      <a href="https://a.co/d/0awiUQE3" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <img src="assets/cover-christmas.jpg" alt="" width="1000" height="1000">
+        <span class="mq-title">Finding the Perfect Christmas Tree</span>
+      </a>
     </div>
   </div>
   <div class="hero-waves" aria-hidden="true">
